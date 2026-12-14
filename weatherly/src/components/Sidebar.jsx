@@ -32,7 +32,7 @@ export default function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onClo
           <img src={logo} alt="" className="sidebar__logo" />
           <div className="sidebar__brand-text">
             <span className="sidebar__name">Weatherly</span>
-            <span className="sidebar__tagline">Your Personal Weather Companion</span>
+            <span className="sidebar__tagline">Your Personal Weather App</span>
           </div>
           <button
             ref={closeButtonRef}
