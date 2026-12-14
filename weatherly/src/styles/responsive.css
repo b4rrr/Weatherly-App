@@ -1,0 +1,318 @@
+/* =================================================================
+   Weatherly – responsive overrides
+   Breakpoints: 1280 (laptop) · 1024 (tablet) · 768 (small tablet) · 520 (phone)
+   ================================================================= */
+
+/* ---------- Laptops ---------- */
+@media (max-width: 1280px) {
+  .dashboard__top {
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  }
+
+  .dashboard__split,
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(var(--detail-cols-tablet, 3), minmax(0, 1fr));
+  }
+
+  /* 5 cards in 2 columns: the last one fills the row */
+  .details-grid.span-last > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Tablets: sidebar becomes a slide-in drawer ---------- */
+@media (max-width: 1024px) {
+  .app__main,
+  .app.sidebar-collapsed .app__main {
+    margin-left: 0;
+  }
+
+  .sidebar,
+  .sidebar.is-collapsed {
+    width: 280px;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+    background: var(--card);
+    /* hidden drawer links must not be reachable with Tab */
+    visibility: hidden;
+    transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s var(--ease), visibility 0s;
+  }
+
+  /* Always show full labels in the drawer */
+  .sidebar.is-collapsed .sidebar__brand-text,
+  .sidebar.is-collapsed .sidebar__link-label,
+  .sidebar.is-collapsed .sidebar__section-label,
+  .sidebar.is-collapsed .sidebar__source-text,
+  .sidebar.is-collapsed .sidebar__count {
+    display: initial;
+  }
+
+  .sidebar.is-collapsed .sidebar__brand-text,
+  .sidebar.is-collapsed .sidebar__source-text {
+    display: flex;
+  }
+
+  .sidebar.is-collapsed .sidebar__link,
+  .sidebar.is-collapsed .sidebar__source {
+    justify-content: flex-start;
+    padding-inline: 0.85rem;
+  }
+
+  .sidebar.is-collapsed .sidebar__brand {
+    justify-content: flex-start;
+    padding-inline: 0.4rem;
+  }
+
+  .sidebar__collapse {
+    display: none;
+  }
+
+  .sidebar__close {
+    display: inline-grid;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(10, 16, 30, 0.45);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .sidebar-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__menu {
+    display: inline-grid;
+  }
+
+  .navbar,
+  .content,
+  .footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .weekly-layout,
+  .hourly-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .day-detail {
+    position: static;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Small tablets ---------- */
+@media (max-width: 860px) {
+  .dashboard__top {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .navbar__title {
+    flex: 1;
+  }
+
+  /* search drops to its own full-width row */
+  .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .day-row {
+    grid-template-columns: minmax(80px, 1fr) auto 56px minmax(130px, 1.6fr);
+    gap: 0.75rem;
+  }
+
+  .day-row__condition-text {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* an odd last card spans the full row */
+  .stats-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 520px) {
+  body {
+    font-size: 14px;
+  }
+
+  .navbar,
+  .content,
+  .footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar__title h1 {
+    font-size: 1.1rem;
+  }
+
+  .search__kbd {
+    display: none;
+  }
+
+  .card {
+    padding: 1.1rem;
+    border-radius: 20px;
+  }
+
+  .hero {
+    padding: 1.25rem;
+    border-radius: 24px;
+  }
+
+  .hero__body {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero__art {
+    width: 38%;
+  }
+
+  .hero__date {
+    font-size: 0.82rem;
+  }
+
+  .details-grid,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .details-grid.span-last > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-card__value {
+    font-size: 1.3rem;
+  }
+
+  .stat-card__note {
+    font-size: 0.75rem;
+  }
+
+  .wind-arrow {
+    display: none;
+  }
+
+  .stat-card__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sun-card__arc {
+    max-height: 110px;
+  }
+
+  .hourly__arrow {
+    display: none;
+  }
+
+  .hour-card {
+    min-width: 80px;
+    padding: 0.85rem 0.6rem;
+  }
+
+  .day-row {
+    grid-template-columns: 62px 30px 48px 1fr;
+    gap: 0.5rem;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .day-row__day small,
+  .day-name--long {
+    display: none;
+  }
+
+  .day-name--short {
+    display: inline;
+  }
+
+  .day-row__low,
+  .day-row__high {
+    width: 30px;
+  }
+
+  .day-row__temps {
+    gap: 0.4rem;
+  }
+
+  .detail-list li {
+    padding: 0.65rem;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header__title {
+    font-size: 1.35rem;
+  }
+
+  .toolbar__add,
+  .toolbar__filters {
+    flex-direction: column;
+  }
+
+  .toolbar__filters select {
+    max-width: none;
+  }
+
+  .about__hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem;
+  }
+
+  .about__logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+
+  .segmented button {
+    padding: 0.35rem 0.6rem;
+  }
+}
